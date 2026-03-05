@@ -39,10 +39,10 @@ try:
   
         # Use the connection to execute query
         cursor = conn.cursor()
-        cursor.execute("SELECT title, author FROM manga") # Do NOT include the semicolon (;)                                                                                                       
+        cursor.execute("SELECT title from songs") # Do NOT include the semicolon (;)                                                                                                       
         
-        for title, author in cursor: 
-            print(f"{title} by {author}")
+        for title in cursor: 
+            print(f"song title: {title}")
    
         # Close the cursor and connection
         cursor.close()
@@ -53,3 +53,4 @@ except mariadb.Error as e:
     sys.exit(1)
 except Exception as e:
     print(f"An error occurred: {e}")
+
